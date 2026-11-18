@@ -19,7 +19,7 @@ It is a portfolio project about financial correctness rather than screens. Money
 - **Maker-checker controls.** Large withdrawals, ledger adjustments, rate changes, plan holds and releases, waivers, administrative plan closures, and recovery-debt releases and write-offs need a proposal from one staff member and a decision from another. Code and database triggers both enforce the separation.
 - **Tamper-evident audit trail.** Audit events form an HMAC-SHA256 hash chain signed with a key kept outside the database. Database access alone cannot alter, insert, or reorder events, or remove one from the middle of the chain, without verification failing. Older events move to encrypted archives with signed boundaries. The chain head has no external checkpoint, so deleting the newest events cannot be detected.
 - **Separate identities.** Customers and staff use separate tables and guards. Both staff panels require multi-factor authentication.
-- **Concurrency tested with real processes.** Tests run independent PHP workers against a shared database and Redis locks to show that overspending, replays, and account-closure races cannot spend the same money twice.
+- **Concurrency tested with real processes.** Ledger, payment, withdrawal, and savings tests run independent PHP workers against a shared database and Redis locks. They show that races between spending, replays, webhooks, payouts, closures, and maturity never apply a financial effect twice.
 - **A demo time machine.** In demo mode an administrator advances a shared clock by up to a year at a time. Accrual, maturity, and rollover run through the same services as normal operation, so a plan can mature in minutes.
 
 ## Where to look first
@@ -65,6 +65,10 @@ Create the first staff administrator, then start the app:
 php artisan staff:create-initial-admin
 composer run dev
 ```
+
+Interest accrual, maturity, and payment recovery run on the scheduler, which `composer run dev` does not start. Run `php artisan schedule:work` in a second terminal to process them.
+
+Customer deposits go through Paystack test mode and need test keys in `.env`. To work without them, set `PAYMENT_SIMULATION_ENABLED=true` and a `SIMULATOR_SIGNING_KEY` of at least 32 bytes, then create simulated deposits from the admin panel.
 
 Customers register at `/register`. Staff sign in at `/admin` or `/ops` and must set up multi-factor authentication. For seeded fictional history and the time machine, use [demo mode](docs/operations.md#demo-mode). Other setup notes are in [setup and operations](docs/operations.md#setup).
 
