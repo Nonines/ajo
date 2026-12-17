@@ -45,7 +45,7 @@ The scope is deliberately narrow so that the financial core can be complete:
 
 ## Run locally
 
-Requires PHP 8.5, Composer, Node.js 22, SQLite, and Redis/Valkey. Start Redis/Valkey, then run:
+Requires PHP 8.5, Composer, Node.js 26, SQLite, and Redis/Valkey. Start Redis/Valkey, then run:
 
 ```sh
 composer setup
