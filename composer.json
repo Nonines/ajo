@@ -6,7 +6,7 @@
     "keywords": ["laravel", "framework"],
     "license": "MIT",
     "require": {
-        "php": "^8.3",
+        "php": "^8.5",
         "brick/math": "^1.0",
         "filament/filament": "^5.0",
         "inertiajs/inertia-laravel": "^3.0",
@@ -111,12 +111,18 @@
         }
     },
     "config": {
+        "platform": { "php": "8.5.4" },
         "optimize-autoloader": true,
         "preferred-install": "dist",
         "sort-packages": true,
         "allow-plugins": {
             "pestphp/pest-plugin": true,
             "php-http/discovery": true
+        },
+        "policy": {
+            "abandoned": {
+                "audit": "fail"
+            }
         }
     },
     "minimum-stability": "stable",
